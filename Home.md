@@ -1,6 +1,6 @@
 Low-Frequency Electromagnetic Particle Simulation for High-Temperature Plasmas
 
-Why is a current sheet of the distant earth plasma sheet become thinned and is large energy released which is called magnetic reconnection ?  There were many theories for the magnetic reconnection, but it was Dr. Speicer who paid attention to the role of inertia resistivity to thin the neutral sheet. Some time later, a particle simulation was executed to show the goal of the thinning of earth's magnetic plasma sheet and energy release, in JGR below (1995).     
+Why is a current sheet of the distant magnetic tail of the earth become thinned and is a large energy released which is called magnetic reconnection ?  There were many theories for the magnetic reconnection, but it was Dr. Speicer who paid attention to the role of inertia resistivity of thinning the neutral sheet. Some time later, a particle simulation was executed to show the goal of earth's magnetic plasma sheet and the energy release, in JGR below (1995).     
 
 An electromagnetic particle code is utilized for solar and magnetospheric space physics. Both electric and magnetic fields at low frequencies are solved by a slightly backward time decentering technique. Magnetic reconnection and solar wind-earth magnetic field coupling are quite suitable for applying this simulation code.
 
