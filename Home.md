@@ -1,4 +1,4 @@
-Low-Frequency Electromagnetic Particle Simulation for High-Temperature Plasmas
+## Low-Frequency Electromagnetic Particle Simulation for High-Temperature Plasmas ##
 
 Why is a current sheet of the distant magnetotail of the earth become thinned and why is a large energy released which is typically observed as magnetic reconnection ? There were many theories for the reconnection including Dungey's theory and anomalous resistivity. It is noted that Dr. Speicer had paid attention to inertia roles of thinning the neutral sheet. Some time later in J. Geophysical Research (1995), a particle simulation was executed to have shown the reconnection mechanism as different inertia of ions and electrons to result in large energy release of earth's magnetotail.  
 
