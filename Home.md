@@ -8,18 +8,32 @@ An electromagnetic particle simulation code is utilized for solar and magnetosph
 
 ### Implicit Decentered Particle Code and a Large Time Step ###
 
-One utilizes the time decentered scheme in aimpl=0.6, while the time centered scheme in the explicit code (aimpl=0.5) is used in other directory of molecular dynamics simulations. Four physical units are, i) time: 1/wpe (c/wpe: electron inertia length), ii) length: c/wpe, iii) mass: electron mass, and iv) charge: electron charge. The program is written in Fortran 2003 and is coded for parallelization by MPI ver.3. The title, major references, and remarks of this simulation code are written in the top of the @mrg37_013A.f03 file. Major subroutines are named /fulmov/, /fulmv2/, /drmove/, /drmov2/, /cfpsol/, /escorr/.
+One utilizes the time decentered scheme in aimpl=0.6, while the time centered scheme in the explicit code (aimpl=0.5) is used in other directory of molecular dynamics simulations. Four physical units are, i) time: 1/wpe (c/wpe: electron inertia length), ii) length: c/wpe, iii) mass: electron mass, and iv) charge: electron charge. The program is written in Fortran 2003 and is coded for parallelization by MPI ver.3. The title, major references, and remarks of this simulation code are written in the top of the @mrg37_023A.f03 file. Major subroutines are named /fulmov/, /fulmv2/, /cfpsol/, and /escorr/.
 
-The correction to the longitudinal part of the electric field is made in /escorr/. Although the Poisson equation for the electric field is to be solved only initially, it is actually not true in the Maxwell equation since numerical errors accumulate in time (see Ref. 1 and Ref. 2). Supporting subroutines are /partpc/, /partdk/ and /srimp1/-/srimp4/. Important blocks of these subroutines are explained as comments. Two additional files are necessary, the paramer file param_A13A.h and the configure file rec_3d13A.
+The correction to the longitudinal part of the electric field is made in /escorr/. Although the Poisson equation for the electric field is to be solved only initially, it is actually not true in the Maxwell equation since numerical errors accumulate in time (see Ref. 1 and Ref. 2). Supporting subroutines are /partpc/, /partdk/ and /srimp1/-/srimp4/. Important blocks of these subroutines are explained as comments. Two additional files are necessary, the paramer file param_A23A.h and the configure file rec_3d23A.
 
-By the implicit scheme it is free from the Courant condition, that is, Dx(length)/Dt(time step) >< c, the speed of light. For the backward differential scheme in aimpl > 0.5, a time step may be dt~1.2/wpe in order to dump out plasma oscillations at plasma frequency omega_e= wpe - small noises. But, 2 \pi/(dt wce) >> 1 is necessary for electron tracking. A large time step for ions, 2 \pi /(dt*wci) >> 1, is a good target of the drift-kinetic simulation of electrons. The time step is still bound by elec tron hopping, and typical time step may be dt= 10/wpe.
+By the implicit scheme it is free from the Courant condition, that is, Dx(length)/Dt(time step) >< c, the speed of light. For the backward differential scheme in aimpl > 0.5, a time step may be dt~1.2/wpe in order to dump out plasma oscillations at plasma frequency omega_e= wpe - small noises. But, 2 \pi/(dt wce) >> 1 is necessary for electron tracking.
 
+
+### Execution Scripts ###
+
+Linux (PGI): Compilation by mpif90
+
+   % mpich-4.0.2: ./configure --prefix=/opt/pgi/mpich-4.0.2 2>&1 | tee conf.txt
+
+   % fftw3-3.3.10: ./configure --disable-shared --enable-maintainer-mode --enable-threads --prefix=/opt/pgi/fftw3
+
+mpif90 @mrg37-023A.f03 needs the files param_A23A.h and rec_3d23A
+
+   % $ mpif90 -mcmodel=medium -fast @mrg37-023A.f03 -I/opt/pgi/fftw3/include -L/opt/pgi/fftw3/lib -lfftw3
+
+Execution by mpiexec (may need some tens of co-processors)
+
+   % Execution: $ mpiexec -n 6 a.out &
 
 ### Simulation of Two Flux Bundles ###
 
-One can enjoy simulations by changing system sizes and boundary conditions. For the present case, an equilibration of the pair of flux bundles is first tested in three dimensions. Kinetic ions and electrons are simulated in the igc=1 case specified in the rec_3d15A file. Then, one can start a merging of flux bundles. On the other case, the drift-kinetic electrons and kinetic ions are simulated as a large time step is used in the igc=2 case. But, one should note that heavy ions move kinetically while light electrons lose some of their particle freedom in the coordinate space.
-
-Easy in-house plots are incorporated to check the current run in the simulation. Reading papers of this implicit particle simulation code (Ref.1) and applications to magnetosphere space plasmas (Ref.3) are highly recommended.
+One can enjoy simulations by changing system sizes and boundary conditions. For the present case, an equilibration of the pair of flux bundles is first tested in three dimensions. Fully kinetic ions and electrons are used, for example, in the rec_3d23A file. Then, let's start looking at a merging of two flux bundles. In-house graphic subroutines are incorporated in "@mrg37-023A.f03" in order to check the current run in the simulation. Figure 1 in the "EMfield.pdf" PDF plot shows the electric and magnetic fields in the YZ (left) and X (right) components at the early and final times. Two flux bundles at t=5000/wpe are seen touched and sqeezed at the Y= Ly/2 plane. Reading papers of this implicit particle simulation code (Ref. 1-2) and applications to magnetospheric space plasmas (Ref. 3-5) are highly recommended.
 
 ### References: ###
 
