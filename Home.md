@@ -1,5 +1,8 @@
 ## Largescale Electromagnetic Particle-in-Cell Simulation for High-Temperature Plasmas ##
 
+As "Open Internet Access by Molecular Dynamics Simulations", a couple of various codes are shown in https://github.com/Mtanaka77/, which are "Relativistic and Electromagnetic Molecular Dynamics Simulation for Nanoscale Phenomena", "Large-scale Electromagnetic Particle-in-Cell Simulation", and "SIESTA on Vector-Parallel Clusters". This page is discussed on the large-scale electromagnetic code (J. Comp. Physics, 1993, Ref. 1), and magnetic reconnection (Phys. Plasmas, 1995, Ref. 3). Please visit other companion pages other than this "Large-scale Electromagnetic Simulations for High-Temperatures".
+
+
 ### Magnetic Reconnection and Solar-Magnetospheric Coupling ###
 
 Why is a current sheet of the distant magnetotail of the earth become thinned and why is a large energy released which is typically observed as magnetic reconnection ? There were many theories for the reconnection including Dungey's theory and anomalous resistivity. It is no ted that Dr. Speicer had paid attention to inertia roles of thinning the neutral sheet. Some time later in J. Geophysical Research (1995), a particle simulation was executed to have shown the reconnection mechanism as different inertia of ions and electrons to result in large energy release of earth's magnetotail.  
